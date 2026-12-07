@@ -36,10 +36,9 @@ export default function Page() {
           <a className="wordmark" href="#top"><img className="brand-logo" src="/logo.png" alt="MRX HealthTech" /></a>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-            <a className="mobile-login" href="#contact">Login</a>
             <a className="mobile-cta" href="#contact">Request a Demo <ArrowRight size={15} /></a>
           </div>
-          <div className="nav-actions"><a href="#contact" className="login">Login</a><a href="#contact" className="button button-small">Request a Demo <ArrowRight size={15} /></a></div>
+          <div className="nav-actions"><a href="#contact" className="button button-small">Request a Demo <ArrowRight size={15} /></a></div>
           <button className="menu-button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         </nav>
       </header>
