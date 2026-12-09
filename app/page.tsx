@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, ChevronDown, Menu, X, Activity, Bluetooth, ShieldCheck, Database, Fingerprint, Wifi, Check, Play, Minus } from 'lucide-react'
 
 const navItems = [['Technology', '#technology'], ['IP-10 Monitor', '#ip10'], ['How It Works', '#how-it-works'], ['Platform', '#platform'], ['About Us', '#about']]
@@ -29,9 +29,20 @@ function IP10Monitor() {
 
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [navHidden, setNavHidden] = useState(false)
+  useEffect(() => {
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setNavHidden(y > 120 && y > lastY)
+      lastY = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
     <main className="site-shell">
-      <header className="nav-wrap">
+      <header className={`nav-wrap ${navHidden ? 'nav-hidden' : ''}`}>
         <nav className="nav container" aria-label="Main navigation">
           <a className="wordmark" href="#top"><img className="brand-logo" src="/logo.png" alt="MRX HealthTech" /></a>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
