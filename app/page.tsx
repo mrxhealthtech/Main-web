@@ -44,7 +44,7 @@ export default function Page() {
     <main className="site-shell">
       <header className={`nav-wrap ${navHidden ? 'nav-hidden' : ''}`}>
         <nav className="nav container" aria-label="Main navigation">
-          <a className="wordmark" href="#top"><img className="brand-logo" src="/logo.png" alt="MRX HealthTech" /></a>
+          <a className="wordmark" href="#top"><img className="brand-logo" src="/logo-nav.png" alt="MRX HealthTech" /></a>
           <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
             <a className="mobile-cta" href="#contact">Request a Demo <ArrowRight size={15} /></a>
