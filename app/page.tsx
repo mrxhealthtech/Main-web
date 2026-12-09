@@ -5,6 +5,10 @@ import { ArrowRight, ChevronDown, Menu, X, Activity, Bluetooth, ShieldCheck, Dat
 
 const navItems = [['Technology', '#technology'], ['IP-10 Monitor', '#ip10'], ['How It Works', '#how-it-works'], ['Platform', '#platform'], ['About Us', '#about']]
 const steps = ['Sample Applied', 'Plasma Separation', 'Immuno Reaction', 'Electrochemical Detection', 'Result Displayed']
+const headlineA = 'Smarter TB monitoring.'
+const headlineB = 'Connected clinical insight.'
+const leadText = 'Point-of-care biomarker monitoring designed for a more connected TB care journey.'
+const headlineLen = headlineA.length + headlineB.length
 
 function IP10Monitor() {
   return (
@@ -30,6 +34,32 @@ function IP10Monitor() {
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [navHidden, setNavHidden] = useState(false)
+  const [h1Count, setH1Count] = useState(0)
+  const [leadCount, setLeadCount] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setH1Count(headlineLen)
+      setLeadCount(leadText.length)
+      return
+    }
+    let i = 0
+    let timer: ReturnType<typeof setTimeout>
+    let leadTimer: ReturnType<typeof setTimeout>
+    let j = 0
+    const tickLead = () => {
+      j += 1
+      setLeadCount(j)
+      if (j < leadText.length) leadTimer = setTimeout(tickLead, 30)
+    }
+    const tick = () => {
+      i += 1
+      setH1Count(i)
+      if (i < headlineLen) timer = setTimeout(tick, 55)
+      else leadTimer = setTimeout(tickLead, 350)
+    }
+    timer = setTimeout(tick, 500)
+    return () => { clearTimeout(timer); clearTimeout(leadTimer) }
+  }, [])
   useEffect(() => {
     let lastY = window.scrollY
     const onScroll = () => {
@@ -59,8 +89,8 @@ export default function Page() {
         <div className="container hero-grid">
           <div className="hero-copy reveal">
             <div className="eyebrow"><span className="eyebrow-dot" /> MRX HEALTH TECH <span className="eyebrow-line" /> CONNECTED CARE</div>
-            <h1>Smarter TB monitoring.<br /><em>Connected clinical insight.</em></h1>
-            <p className="hero-lead">Point-of-care biomarker monitoring designed for a more connected TB care journey.</p>
+            <h1>{headlineA.slice(0, Math.min(h1Count, headlineA.length))}{h1Count > headlineA.length && <><br /><em>{headlineB.slice(0, h1Count - headlineA.length)}</em></>}{h1Count < headlineLen && <span className="caret" />}</h1>
+            <p className="hero-lead">{leadText.slice(0, leadCount)}{leadCount < leadText.length && <span className="caret" />}</p>
             <p className="hero-body">MRX HealthTech combines point-of-care diagnostics, biomarker monitoring and connected digital workflows to help healthcare teams follow patient progress with greater clarity.</p>
             <div className="hero-actions"><a className="button" href="#contact">Request a Demo <ArrowRight size={17} /></a><a className="text-link" href="#ip10">Explore IP-10 <ArrowRight size={17} /></a></div>
             <div className="trust-line"><ShieldCheck size={17} /> Designed for connected, longitudinal patient monitoring</div>
