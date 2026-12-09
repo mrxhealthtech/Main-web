@@ -68,7 +68,7 @@ export default function Page() {
       </div></section>
 
       <section className="product-section section" id="ip10"><div className="container product-grid">
-        <div className="product-visual"><div className="visual-tag">01 <span>THE DEVICE</span></div><IP10Monitor /><div className="visual-caption"><span>IP-10</span><span>TB THERAPY MONITOR · TAP SCREEN TO EXPLORE</span></div></div>
+        <div className="product-visual"><div className="visual-tag">01 <span>THE DEVICE</span></div><IP10Monitor /></div>
         <div className="product-copy"><div className="section-kicker">IP-10 TB THERAPY MONITOR <span /></div><h2>Built for the<br /><span>point of care.</span></h2><p>Point-of-care inflammatory response monitoring in a compact handheld device. IP-10 brings a clear result workflow closer to the patient and into the connected monitoring journey.</p><div className="capability-list">{[['Portable','Compact handheld form factor'],['Point-of-care','Designed for monitoring workflows'],['Connected','A foundation for digital integration'],['Digital results','Clear result display']].map(([a,b]) => <div className="capability" key={a}><Check size={16} /><span><b>{a}</b>{b}</span></div>)}</div><a className="button button-light" href="#how-it-works">Explore the IP-10 <ArrowRight size={17} /></a></div>
       </div></section>
 
